@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Back to all themes](../../README.md)
 
-A dark iRiS theme for [iNiR](https://github.com/snowarch/iNiR) that takes every colour from your wallpaper and lays a film light leak over it. Made with anime wallpapers in mind: the light, the dust and the glass all pick up the picture's own colours.
+A dark iRiS theme for [iNiR](https://github.com/snowarch/iNiR) that takes every colour from your wallpaper and lays a film light leak over it. Made with anime wallpapers in mind: the light, the aura and the glass all pick up the picture's own colours.
 
 <table>
 <tr>
@@ -20,10 +20,10 @@ A dark iRiS theme for [iNiR](https://github.com/snowarch/iNiR) that takes every 
 ## What it looks like
 
 - **Colour from the wallpaper.** Accent, highlight and the surface tint all come from the wallpaper. Change the wallpaper and the whole desktop follows.
-- **Film light leak.** Light falls in from the top-left corner and glows through the panels as a grain gradient, with a little prism split, dust and bokeh. A new wallpaper develops out of a milky ground, like a Polaroid. Glass is off on purpose: the leak reads best on solid panels, as iRiS's own leak looks have it.
+- **Film light leak.** Light falls in from the top-left corner and glows through the panels as a soft grain gradient, with a little prism split. The wallpaper itself is left alone, so video wallpapers play exactly as they are. Glass is off on purpose: the leak reads best on solid panels, as iRiS's own leak looks have it.
 - **The Island.** Centred at the top and grown out of the screen frame like a notch, with a soft aura of wallpaper colour round it that turns once when you point at it. A tray island sits beside it.
 - **Holographic frame.** A thin frame with rounded inner corners round the screen, its edge catching rainbow light like the back of a CD.
-- **Widgets.** iRiS widgets on frosted glass, light figures, 24 px corners.
+- **Widgets.** iRiS widgets on lightly frosted glass, light figures, 24 px corners.
 - **Dock.** Floats at the bottom; icons grow as the pointer passes over them.
 - **Lock screen.** A large, light clock in the accent colour, glass cards for the weather, the next event, the player and the sign-in.
 - **Motion.** Glide morphing on a gentle curve, a little slower than iRiS's default.
@@ -71,7 +71,8 @@ Keys you are most likely to change:
 | Leak strength | `iris.appearance.leak.light` | 0 to 100 |
 | Grain, prism split | `leak.grain`, `leak.prism` | 0 to 100 |
 | Dust and bokeh | `iris.appearance.leak.dust` | 0 to 200 |
-| How much the leak exposes the wallpaper | `iris.appearance.leak.wallpaper` | 0 to 100 (0 leaves the wallpaper alone) |
+| How much the leak exposes the wallpaper | `iris.appearance.leak.wallpaper` | 0 to 100. Hearth uses 0, which leaves the wallpaper alone. For still pictures, 35 lays the light over the picture too; pair it with `leak.develop: true` for the Polaroid rise and `leak.dust` for motes and bokeh. Keep 0 for video wallpapers: above it, every video frame is captured and graded again. |
+| How frosted the widget glass is | `iris.widgets.blur` | 0 to 100 (Hearth: 45) |
 | Glass panels | `iris.appearance.glass.mode` | `off` or `wallpaper` |
 | Island face | `iris.bar.design` | `aura`, `comet`, `tide`, `marquee`, `halo`, … |
 | Aura colours | `iris.bar.faces.aura.colours` | `wallpaper`, `spectrum`, `sunset`, `accent`, … |
@@ -87,3 +88,11 @@ Keys you are most likely to change:
 | Morph style, open time | `iris.appearance.morph` / `theme.openTime` | `direct`, `liquid`, `glide`, `snap`, `elastic`; 40 to 250 (%) |
 
 Settings the theme leaves out go back to iRiS's defaults when you apply it.
+
+## Troubleshooting
+
+**The desktop still looks like plain iRiS (default Island, heavily frosted widgets).** The theme probably was not applied. Run `inir iris theme list`: Hearth should say `(active)`. If it does not, run `bash install.sh hearth` again from an up-to-date clone (`git pull` first). Earlier versions of the script could apply the theme before iRiS had read the file, and iRiS only rereads its themes folder when the number of files in it changes, so an update could keep the old values. The script now waits for iRiS each time.
+
+**The Island keeps another look.** A Design from the Hub (**iRiS Settings › Style › Design**) draws its own Island over any theme. Switch the Design back to iRiS, then apply Hearth again.
+
+**A video wallpaper looks wrong or stutters.** Keep `iris.appearance.leak.wallpaper` at 0 (Hearth's default). Colours for a video come from a still frame of it, so they follow the video's overall look rather than each moment.

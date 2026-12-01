@@ -12,7 +12,7 @@ Themes for [iNiR](https://github.com/snowarch/iNiR), the desktop shell for the [
 
 | Theme | For | What it looks like |
 |---|---|---|
-| [**Hearth**](iris-themes/hearth/README.md) | iRiS | Dark, every colour taken from the wallpaper. A film light leak with dust and bokeh, an aura round the Island, a holographic screen frame, glass widgets and slow, gentle motion. Made for anime wallpapers. |
+| [**Hearth**](iris-themes/hearth/README.md) | iRiS | Dark, every colour taken from the wallpaper. A soft film light leak on the panels, an aura round the Island, a holographic screen frame, lightly frosted glass widgets and slow, gentle motion. Made for anime wallpapers, still or video. |
 
 More are on the way. Each one lives in its own folder under `iris-themes/` (and later `themes/` for Material and Waffle colour themes).
 

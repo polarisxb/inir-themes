@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [返回主题列表](../../README.zh-CN.md)
 
-给 [iNiR](https://github.com/snowarch/iNiR) 的 iRiS 做的深色主题，颜色全部取自壁纸，再在上面盖一层胶片漏光。为二次元壁纸设计：光、灰尘和玻璃都会染上画面本身的颜色。
+给 [iNiR](https://github.com/snowarch/iNiR) 的 iRiS 做的深色主题，颜色全部取自壁纸，再在上面盖一层胶片漏光。为二次元壁纸设计：光、光环和玻璃都会染上画面本身的颜色。
 
 <table>
 <tr>
@@ -20,10 +20,10 @@
 ## 长什么样
 
 - **颜色取自壁纸**：强调色、高亮色和表面底色都从壁纸里取，换壁纸整个桌面跟着变。
-- **胶片漏光**：光从左上角照进来，透过面板显出颗粒渐变，带一点色散、灰尘和光斑。换壁纸时，新壁纸会像拍立得一样从一片乳白里慢慢显影。玻璃是故意关掉的：漏光在不透明面板上效果最好，iRiS 自带的漏光主题也是这样搭配的。
+- **胶片漏光**：光从左上角照进来，透过面板显出柔和的颗粒渐变，带一点色散。壁纸本身不做处理，所以视频壁纸会原样播放。玻璃是故意关掉的：漏光在不透明面板上效果最好，iRiS 自带的漏光主题也是这样搭配的。
 - **灵动岛**：居中，像刘海一样从屏幕边框里长出来，外面绕着一圈壁纸颜色的柔光，鼠标移上去会转一圈。旁边跟着一个托盘小岛。
 - **全息边框**：屏幕四周一圈内圆角的窄边框，边缘泛着光盘背面那样的彩虹光。
-- **小组件**：iRiS 设计，磨砂玻璃底板，细体数字，圆角 24 px。
+- **小组件**：iRiS 设计，轻磨砂玻璃底板，细体数字，圆角 24 px。
 - **Dock**：悬浮在底部，鼠标划过时图标依次放大。
 - **锁屏**：大号细体时钟用强调色，天气、日程、播放器和登录都放在玻璃卡片上。
 - **动效**：滑行式变形，曲线柔和，比 iRiS 默认慢一点。
@@ -71,7 +71,8 @@ inir iris theme export
 | 漏光强度 | `iris.appearance.leak.light` | 0–100 |
 | 颗粒、色散 | `leak.grain`、`leak.prism` | 0–100 |
 | 灰尘与光斑 | `iris.appearance.leak.dust` | 0–200 |
-| 漏光对壁纸的曝光 | `iris.appearance.leak.wallpaper` | 0–100（0 为不处理壁纸） |
+| 漏光对壁纸的曝光 | `iris.appearance.leak.wallpaper` | 0–100。Hearth 用 0，即不碰壁纸。静态图片可以设 35，让光也照在画面上；再配上 `leak.develop: true`（拍立得显影）和 `leak.dust`（灰尘与光斑）。视频壁纸请保持 0：大于 0 时，视频的每一帧都要被截下来重新调色。 |
+| 小组件玻璃的磨砂程度 | `iris.widgets.blur` | 0–100（Hearth：45） |
 | 玻璃面板 | `iris.appearance.glass.mode` | `off` 或 `wallpaper` |
 | 灵动岛表盘 | `iris.bar.design` | `aura`、`comet`、`tide`、`marquee`、`halo` 等 |
 | 光环颜色 | `iris.bar.faces.aura.colours` | `wallpaper`、`spectrum`、`sunset`、`accent` 等 |
@@ -87,3 +88,11 @@ inir iris theme export
 | 变形风格、展开时长 | `iris.appearance.morph` / `theme.openTime` | `direct`、`liquid`、`glide`、`snap`、`elastic`；40–250（%） |
 
 主题里没写到的设置，应用主题时会回到 iRiS 默认值。
+
+## 排查问题
+
+**桌面看起来还是原版 iRiS（默认灵动岛、磨砂很重的小组件）**：多半是主题没应用上。运行 `inir iris theme list`，Hearth 后面应该标着 `(active)`。如果没有，先 `git pull` 更新仓库，再运行一次 `bash install.sh hearth`。旧版脚本可能在 iRiS 读到文件之前就去应用；而且 iRiS 只在主题文件夹里的文件数量变化时才重新读取，所以更新后可能还在用旧值。现在的脚本每次都会等 iRiS 读完再应用。
+
+**灵动岛一直是别的样子**：Hub 里的 Design（**iRiS Settings › Style › Design**）会用自己的灵动岛盖住任何主题。把 Design 换回 iRiS，再应用一次 Hearth。
+
+**视频壁纸显示不对或卡顿**：保持 `iris.appearance.leak.wallpaper` 为 0（Hearth 默认值）。视频的配色取自它的一张静帧，所以跟随的是视频的整体色调，不会随每一帧变化。

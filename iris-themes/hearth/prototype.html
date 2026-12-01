@@ -580,7 +580,7 @@ pre#json .k{color:#e8c9a8}pre#json .v{color:var(--accent)}pre#json .n{color:#f2b
             <div class="ctl"><label for="leakGrain">颗粒 <output id="leakGrainOut">40%</output></label><input type="range" id="leakGrain" min="0" max="100" step="5"><code>leak.grain</code></div>
             <div class="ctl"><label for="leakPrism">色散 <output id="leakPrismOut">25%</output></label><input type="range" id="leakPrism" min="0" max="100" step="5"><code>leak.prism</code></div>
             <div class="ctl"><label for="leakDust">灰尘与光斑 <output id="leakDustOut">70%</output></label><input type="range" id="leakDust" min="0" max="200" step="10"><code>leak.dust</code></div>
-            <div class="ctl"><label for="leakWall">壁纸曝光 <output id="leakWallOut">35%</output></label><input type="range" id="leakWall" min="0" max="100" step="5"><code>leak.wallpaper</code></div>
+            <div class="ctl"><label for="leakWall">壁纸曝光（0 = 不碰壁纸，视频壁纸用这个） <output id="leakWallOut">0%</output></label><input type="range" id="leakWall" min="0" max="100" step="5"><code>leak.wallpaper</code></div>
           </div>
         </div>
         <div class="group">
@@ -663,12 +663,12 @@ const ms=(n,f)=>`<span class="ms${f?' fill':''}">${n}</span>`;
 
 /* ---------- state ---------- */
 const DEF={colourSource:'wallpaper',accentHue:30,highlightHue:352,tint:35,surface:'wallpaper',glass:false,glassTint:72,
-  leak:true,leakShape:'haze',leakLight:60,leakGrain:40,leakPrism:25,leakDust:70,leakWall:35,
+  leak:true,leakShape:'haze',leakLight:60,leakGrain:18,leakPrism:25,leakDust:30,leakWall:0,
   auraFace:true,auraColours:'wallpaper',frame:true,holo:true,holoLight:50,holoHalo:35,
   glow:35,shape:110,morph:'glide',openTime:115,widgetMaterial:'glass',
   islandNotch:true,aux:'tray',dockNotch:false,dockMag:true,
   lockMaterial:'glass',lockAccent:'accent',lockWeight:300};
-const KEY='hearth-proto-5';
+const KEY='hearth-proto-6';
 let S=Object.assign({},DEF);
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')S=Object.assign({},DEF,saved);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -862,7 +862,7 @@ const LP=[-90,-70];
 let leakCol={core:[255,240,220],glow:[255,170,110],s2:[255,110,140],s3:[120,90,200]};
 function drawLeak(){
   const c=lc;c.save();c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,W,H);
-  if(!S.leak){c.restore();return;}
+  if(!S.leak||S.leakWall<=0){c.restore();return;}
   const L=S.leakLight/100,P=S.leakPrism/100,G=S.leakGrain/100,D=S.leakDust/200,X=S.leakWall/100,k=leakCol;
   let g=c.createRadialGradient(LP[0],LP[1],0,LP[0],LP[1],1750);
   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.42,rgb([10,5,8],X*.28));g.addColorStop(1,rgb([10,5,8],X*.72));
@@ -917,7 +917,7 @@ function initParticles(){
   parts=[];bursts=[];bokeh=[];const fest=scene==='festival';
   const n=fest?36:(S.leak?16:46);
   for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:fest?380+Math.random()*420:Math.random()*H,vx:(Math.random()-.3)*.02,vy:fest?(Math.random()-.5)*.02:-(Math.random()*.018+.004),s:Math.random()*1.5+.8,p:Math.random()*TAU});
-  if(S.leak){const nb=Math.round(S.leakDust/200*26);for(let i=0;i<nb;i++)bokeh.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.008,vy:-(Math.random()*.008+.002),r:Math.random()<.8?1+Math.random()*1.4:8+Math.random()*10,p:Math.random()*TAU,c:i%4});}
+  if(S.leak&&S.leakWall>0){const nb=Math.round(S.leakDust/200*26);for(let i=0;i<nb;i++)bokeh.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.008,vy:-(Math.random()*.008+.002),r:Math.random()<.8?1+Math.random()*1.4:8+Math.random()*10,p:Math.random()*TAU,c:i%4});}
 }
 const BCOL=[[255,214,140],[255,120,90],[255,150,180],[255,236,190]];
 function drawFx(t,dt){
@@ -968,7 +968,7 @@ function apply(){
   set('--accent',rgb(acc));set('--accent-fill',rgb(fill));set('--on-accent',rgb(on));set('--hl',rgb(hl));
   set('--surface',rgb(surf,a));set('--surface-solid',rgb(surf));
   const wm=S.widgetMaterial,wa={glass:.4,tinted:1,clear:.08,solid:1}[wm]??.4;
-  set('--widget',rgb(wm==='solid'?surf:widget,wa));set('--wblur',wm==='glass'?'24px':wm==='clear'?'3px':'0px');
+  set('--widget',rgb(wm==='solid'?surf:widget,wa));set('--wblur',wm==='glass'?'11px':wm==='clear'?'3px':'0px');
   set('--blur',S.glass?'26px':'0px');
   set('--lk1',rgb(leakCol.core,.42*L));set('--lk2',rgb(leakCol.s2,.2*L));
   const burn=L>0?`,inset 1px 1px 0 ${rgb(leakCol.glow,.45*L)}`:'';
@@ -1155,7 +1155,7 @@ function setScene(name){
   scene=name;wc.save();wc.setTransform(DPR,0,0,DPR,0,0);wc.clearRect(0,0,W,H);
   if(name==='dusk')drawDusk(wc);else if(name==='festival')drawFestival(wc);else drawCover(wc,userImg);
   wc.restore();readWallpaper();initParticles();
-  if(S.leak&&!reduce.matches){wall.classList.remove('develop');void wall.offsetWidth;wall.classList.add('develop');}
+  if(S.leak&&S.leakWall>0&&!reduce.matches){wall.classList.remove('develop');void wall.offsetWidth;wall.classList.add('develop');}
   [['dusk','#sc-dusk'],['festival','#sc-festival'],['upload','#sc-upload']].forEach(([n,sel])=>$(sel).setAttribute('aria-pressed',String(n===name)));
   apply();if(!running)drawFx(0,0);
 }
@@ -1171,7 +1171,7 @@ const RANGES=['accentHue','highlightHue','tint','glassTint','glow','shape','open
 const SWITCHES={leakOn:'leak',auraFace:'auraFace',frameOn:'frame',holo:'holo',glass:'glass',islandNotch:'islandNotch',dockNotch:'dockNotch',dockMag:'dockMag'};
 const fmt=(k,v)=>k.endsWith('Hue')?v+'°':k==='lockWeight'?String(v):v+'%';
 $('#lockPreview2').addEventListener('click',()=>{lockNow();wrapEl.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});});
-RANGES.forEach(k=>{const el=document.getElementById(k);el.addEventListener('input',()=>{S[k]=+el.value;if(k==='leakDust')initParticles();apply();});});
+RANGES.forEach(k=>{const el=document.getElementById(k);el.addEventListener('input',()=>{S[k]=+el.value;if(k==='leakDust'||k==='leakWall')initParticles();apply();});});
 Object.entries(SWITCHES).forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{S[k]=e.target.checked;if(k==='leak'){initParticles();if(!running)drawFx(0,0);}apply();}));
 $$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.key]=b.dataset.val;apply();}));
 $('#resetBtn').addEventListener('click',()=>{S=Object.assign({},DEF);initParticles();apply();});
@@ -1190,8 +1190,8 @@ function themeJson(){
   else{v['iris.appearance.accent']='custom';v['iris.appearance.theme.accentHue']=S.accentHue;v['iris.appearance.highlight']='custom';v['iris.appearance.theme.highlightHue']=S.highlightHue;}
   Object.assign(v,{'iris.appearance.theme.badge':'highlight','iris.appearance.theme.surface':S.surface,'iris.appearance.tint':S.tint});
   if(S.leak)Object.assign(v,{'iris.appearance.texture':'leak','iris.appearance.leak.grade':S.colourSource==='wallpaper'?'wallpaper':'accent','iris.appearance.leak.shape':S.leakShape,
-    'iris.appearance.leak.light':S.leakLight,'iris.appearance.leak.spill':40,'iris.appearance.leak.prism':S.leakPrism,'iris.appearance.leak.grain':S.leakGrain,'iris.appearance.leak.grainSize':1.4,
-    'iris.appearance.leak.streaks':0,'iris.appearance.leak.dust':S.leakDust,'iris.appearance.leak.gate':false,'iris.appearance.leak.backdrop':'picture','iris.appearance.leak.wallpaper':S.leakWall,'iris.appearance.leak.develop':true});
+    'iris.appearance.leak.light':S.leakLight,'iris.appearance.leak.spill':40,'iris.appearance.leak.prism':S.leakPrism,'iris.appearance.leak.grain':S.leakGrain,'iris.appearance.leak.grainSize':1,
+    'iris.appearance.leak.streaks':0,'iris.appearance.leak.dust':S.leakDust,'iris.appearance.leak.gate':false,'iris.appearance.leak.backdrop':'picture','iris.appearance.leak.wallpaper':S.leakWall,'iris.appearance.leak.develop':S.leakWall>0});
   else v['iris.appearance.texture']='flat';
   v['iris.appearance.glass.mode']=S.glass?'wallpaper':'off';if(S.glass){v['iris.appearance.glass.tint']=S.glassTint;v['iris.appearance.glass.blur']=100;}
   Object.assign(v,{'iris.appearance.glass.edgeColour':'accent','iris.appearance.glass.edgeLight':22,
@@ -1204,9 +1204,9 @@ function themeJson(){
   if(S.frame)Object.assign(v,{'iris.surround.style':S.holo?'holo':'plain','iris.surround.holoLight':S.holoLight,'iris.surround.holoHalo':S.holoHalo,'iris.surround.thickness':10,'iris.surround.radius':24});
   Object.assign(v,{'iris.appearance.morph':S.morph,'iris.appearance.theme.curve':'gentle','iris.appearance.theme.openTime':S.openTime,'iris.appearance.theme.bounce':70,
     'iris.appearance.figureWeight':'light','iris.controlCenter.accent':'system','iris.controlCenter.sliders':'accent','iris.controlCenter.controls':'round',
-    'iris.widgets.design':'iris','iris.widgets.material':S.widgetMaterial,...(S.widgetMaterial==='glass'?{'iris.widgets.blur':100}:{}),'iris.widgets.tint':'wallpaper','iris.widgets.radius':24,'iris.widgets.weight':'light','iris.dock.material':'inherit','iris.dock.notch':S.dockNotch,'iris.dock.magnification':S.dockMag,
+    'iris.widgets.design':'iris','iris.widgets.material':S.widgetMaterial,...(S.widgetMaterial==='glass'?{'iris.widgets.blur':45}:{}),'iris.widgets.tint':'wallpaper','iris.widgets.radius':24,'iris.widgets.weight':'light','iris.dock.material':'inherit','iris.dock.notch':S.dockNotch,'iris.dock.magnification':S.dockMag,
     'iris.lock.material':S.lockMaterial,'iris.lock.type.clockWeight':S.lockWeight,'iris.lock.type.clockTracking':-2,'iris.lock.type.accent':S.lockAccent});
-  return{iris:'theme',version:1,id:'hearth',name:'Hearth',author:'polarisxb',description:'Dark iRiS that takes every colour from the wallpaper: a film light leak with dust and bokeh, an aura of light round the Island, a holographic screen frame and slow, gentle motion.',values:v};
+  return{iris:'theme',version:1,id:'hearth',name:'Hearth',author:'polarisxb',description:'Dark iRiS that takes every colour from the wallpaper: a soft film light leak on the panels, an aura of light round the Island, a holographic screen frame and slow, gentle motion.',values:v};
 }
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function renderExport(){
