@@ -1,0 +1,10 @@
+# Local reference clones of the upstream projects, not part of this repository
+/inir/
+/inir-hub/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

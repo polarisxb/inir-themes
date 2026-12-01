@@ -1,0 +1,88 @@
+{
+    "iris": "theme",
+    "version": 1,
+    "id": "hearth",
+    "name": "Hearth",
+    "author": "polarisxb",
+    "description": "Dark iRiS that takes every colour from the wallpaper: a film light leak with dust and bokeh, an aura of light round the Island, a holographic screen frame and slow, gentle motion.",
+    "values": {
+        "iris.appearance.scheme": "dark",
+        "iris.appearance.preset": "soft",
+        "iris.appearance.look": "apple",
+
+        "iris.appearance.accent": "wallpaper",
+        "iris.appearance.highlight": "wallpaper",
+        "iris.appearance.theme.badge": "highlight",
+        "iris.appearance.theme.surface": "wallpaper",
+        "iris.appearance.tint": 35,
+
+        "iris.appearance.texture": "leak",
+        "iris.appearance.leak.grade": "wallpaper",
+        "iris.appearance.leak.shape": "haze",
+        "iris.appearance.leak.light": 60,
+        "iris.appearance.leak.spill": 40,
+        "iris.appearance.leak.prism": 25,
+        "iris.appearance.leak.grain": 40,
+        "iris.appearance.leak.grainSize": 1.4,
+        "iris.appearance.leak.streaks": 0,
+        "iris.appearance.leak.dust": 70,
+        "iris.appearance.leak.gate": false,
+        "iris.appearance.leak.backdrop": "picture",
+        "iris.appearance.leak.wallpaper": 35,
+        "iris.appearance.leak.develop": true,
+        "iris.appearance.glass.mode": "off",
+        "iris.appearance.glass.edgeColour": "accent",
+        "iris.appearance.glass.edgeLight": 22,
+
+        "iris.appearance.aura": "subtle",
+        "iris.appearance.theme.glow": 35,
+        "iris.appearance.theme.lightReach": 150,
+        "iris.appearance.theme.shadow": 115,
+
+        "iris.appearance.theme.shape": 110,
+        "iris.appearance.theme.melt": 40,
+        "iris.appearance.theme.lines": 30,
+
+        "iris.bar.design": "aura",
+        "iris.bar.faces.aura.colours": "wallpaper",
+        "iris.bar.faces.aura.turns": true,
+        "iris.bar.clockAccent": "accent",
+        "iris.bar.layout": "island",
+        "iris.bar.notch": true,
+        "iris.bar.auxiliary": "tray",
+
+        "iris.surround.enable": true,
+        "iris.surround.style": "holo",
+        "iris.surround.holoLight": 50,
+        "iris.surround.holoHalo": 35,
+        "iris.surround.thickness": 10,
+        "iris.surround.radius": 24,
+
+        "iris.appearance.morph": "glide",
+        "iris.appearance.theme.curve": "gentle",
+        "iris.appearance.theme.openTime": 115,
+        "iris.appearance.theme.bounce": 70,
+
+        "iris.appearance.figureWeight": "light",
+
+        "iris.controlCenter.accent": "system",
+        "iris.controlCenter.sliders": "accent",
+        "iris.controlCenter.controls": "round",
+
+        "iris.widgets.design": "iris",
+        "iris.widgets.material": "glass",
+        "iris.widgets.blur": 100,
+        "iris.widgets.tint": "wallpaper",
+        "iris.widgets.radius": 24,
+        "iris.widgets.weight": "light",
+
+        "iris.dock.material": "inherit",
+        "iris.dock.notch": false,
+        "iris.dock.magnification": true,
+
+        "iris.lock.material": "glass",
+        "iris.lock.type.clockWeight": 300,
+        "iris.lock.type.clockTracking": -2,
+        "iris.lock.type.accent": "accent"
+    }
+}
