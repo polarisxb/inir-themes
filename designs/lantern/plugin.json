@@ -1,0 +1,15 @@
+{
+    "id": "lantern",
+    "kind": "design",
+    "name": "Lantern",
+    "summary": "The resting Island as a paper lantern, lit by the wallpaper's colours",
+    "icon": "light",
+    "version": "1.0.0",
+    "families": ["iris"],
+    "provides": "modules/lantern",
+    "parts": {
+        "islandFace": "island/Face.qml",
+        "insignia": "parts/Insignia.qml",
+        "preview": "parts/Preview.qml"
+    }
+}

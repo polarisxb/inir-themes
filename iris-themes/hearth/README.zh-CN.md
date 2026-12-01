@@ -21,7 +21,7 @@
 
 - **颜色取自壁纸**：强调色、高亮色和表面底色都从壁纸里取，换壁纸整个桌面跟着变。
 - **胶片漏光**：光从左上角照进来，透过面板显出柔和的颗粒渐变，带一点色散。壁纸本身不做处理，所以视频壁纸会原样播放。玻璃是故意关掉的：漏光在不透明面板上效果最好，iRiS 自带的漏光主题也是这样搭配的。
-- **灵动岛**：居中，像刘海一样从屏幕边框里长出来，外面绕着一圈壁纸颜色的柔光，鼠标移上去会转一圈。旁边跟着一个托盘小岛。
+- **灵动岛**：居中，像刘海一样从屏幕边框里长出来，由 [Lantern Design](../../designs/lantern/README.zh-CN.md) 画成一盏纸灯笼：壁纸颜色的烛光、竹篾、墨色的时间，鼠标移上去火苗会摇曳。把 Design 换回 iRiS，就会显示 Hearth 自己的表盘：一圈壁纸颜色的光环。旁边跟着一个托盘小岛。
 - **全息边框**：屏幕四周一圈内圆角的窄边框，边缘泛着光盘背面那样的彩虹光。
 - **小组件**：iRiS 设计，轻磨砂玻璃底板，细体数字，圆角 24 px。
 - **Dock**：悬浮在底部，鼠标划过时图标依次放大。
@@ -93,6 +93,8 @@ inir iris theme export
 
 **桌面看起来还是原版 iRiS（默认灵动岛、磨砂很重的小组件）**：多半是主题没应用上。运行 `inir iris theme list`，Hearth 后面应该标着 `(active)`。如果没有，先 `git pull` 更新仓库，再运行一次 `bash install.sh hearth`。旧版脚本可能在 iRiS 读到文件之前就去应用；而且 iRiS 只在主题文件夹里的文件数量变化时才重新读取，所以更新后可能还在用旧值。现在的脚本每次都会等 iRiS 读完再应用。
 
-**灵动岛一直是别的样子**：Hub 里的 Design（**iRiS Settings › Style › Design**）会用自己的灵动岛盖住任何主题。把 Design 换回 iRiS，再应用一次 Hearth。
+**灵动岛不是灯笼**：Hearth 会穿上 Lantern Design，而且只有装好 Lantern 后 iRiS 才会列出 Hearth。看一下 **iRiS Settings › Style › Design**，应该显示 Lantern。如果那里没有 Lantern，重新运行 `bash install.sh hearth`（它会重装 Design，必要时重启 iNiR）。如果灵动岛变成空白，把 Design 换回 iRiS，再把 `inir logs --issues` 的输出贴到 issue 里。
+
+**我想要光环，不要灯笼**：把 **iRiS Settings › Style › Design** 换回 iRiS，Hearth 自己的光环表盘就回来了。再应用一次 Hearth 会重新穿上灯笼。
 
 **视频壁纸显示不对或卡顿**：保持 `iris.appearance.leak.wallpaper` 为 0（Hearth 默认值）。视频的配色取自它的一张静帧，所以跟随的是视频的整体色调，不会随每一帧变化。

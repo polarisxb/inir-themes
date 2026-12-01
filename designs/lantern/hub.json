@@ -1,0 +1,19 @@
+{
+    "version": "1.0.0",
+    "summary": "The resting Island as a paper lantern, lit by the wallpaper's colours",
+    "description": "A Design for iRiS that draws one thing: the Island at rest, as a paper lantern lying on its side. Candlelight comes through the paper in the wallpaper's accent, bamboo ribs cross it, and the time is written on it in ink. Under the pointer the flame comes up and flickers. It leaves every other value to the person's own look, so it pairs with any iRiS theme; Hearth wears it.",
+    "authors": [
+        "polarisxb"
+    ],
+    "license": "MIT",
+    "tags": [
+        "design",
+        "island",
+        "lantern",
+        "warm"
+    ],
+    "permissions": [],
+    "minInir": "3.0.2",
+    "provides": "modules/lantern",
+    "requires": ["iris"]
+}

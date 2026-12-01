@@ -4,10 +4,11 @@
     "id": "hearth",
     "name": "Hearth",
     "author": "polarisxb",
-    "description": "Dark iRiS that takes every colour from the wallpaper: a soft film light leak on the panels, an aura of light round the Island, a holographic screen frame and slow, gentle motion.",
+    "description": "Dark iRiS that takes every colour from the wallpaper: a soft film light leak on the panels, the Island as a paper lantern (the Lantern Design), a holographic screen frame and slow, gentle motion.",
     "values": {
         "iris.appearance.scheme": "dark",
         "iris.appearance.preset": "soft",
+        "iris.appearance.design": "lantern",
         "iris.appearance.look": "apple",
 
         "iris.appearance.accent": "wallpaper",

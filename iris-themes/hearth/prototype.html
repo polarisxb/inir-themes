@@ -15,7 +15,7 @@
   --blur:0px; --edge:inset 0 1px 0 rgba(237,173,110,.22),inset 0 0 0 1px rgba(255,236,220,.06);
   --shadow:0 24px 60px -18px rgba(120,70,30,.6),0 6px 18px -6px rgba(0,0,0,.45);
   --lk1:rgba(255,236,214,0); --lk2:rgba(255,170,110,0); --noise:none;
-  --au1:#ff9a6b; --au2:#ff6b9a; --au3:#b98bff; --au4:#ffc46b;
+  --au1:#ff9a6b; --au2:#ff6b9a; --au3:#b98bff; --au4:#ffc46b; --paper:#ffd9a0; --ember-a:rgba(255,122,60,.5); --ink-l:#2a140c;
   --sh:14px; --ft:10px; --fr:24px; --holo-light:.5; --holo-halo:.35; --itop:14px; --dbot:24px;
   --r-body:33px; --r-widget:24px; --r-dock:27px; --r-tile:16px;
   --dur:480ms; --ease:cubic-bezier(.4,0,.2,1); --reveal:140ms; --soft:cubic-bezier(.4,0,.2,1);
@@ -85,7 +85,23 @@ button{font:inherit;color:inherit}
 #aura.off,#auraRing.off,#auraRing.flush{opacity:0}
 .pane{position:absolute;top:0;left:50%;transform:translate(-50%,-6px);opacity:0;pointer-events:none;transition:opacity 120ms ease,transform 160ms ease}
 .pane.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition:opacity 260ms ease var(--reveal),transform 320ms var(--soft) var(--reveal)}
-.pill{width:452px;height:40px;display:flex;align-items:center;gap:2px;padding:0 4px}
+.pill{width:452px;height:40px;display:flex;align-items:center;gap:2px;padding:0 4px;position:relative}
+.paper{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.pill.lantern .paper{opacity:1}
+.paper .glow{position:absolute;inset:-4px 0;background:radial-gradient(ellipse 50% 64% at 50% 50%,var(--paper) 0,var(--paper) 52%,var(--ember-a) 78%,transparent 100%)}
+.paper svg{position:absolute;inset:0;width:100%;height:100%}
+.pill.lantern:hover .paper .glow{animation:flicker 1.1s ease-in-out infinite}
+@keyframes flicker{0%,100%{filter:brightness(1.1)}18%{filter:brightness(1.24)}33%{filter:brightness(1.08)}52%{filter:brightness(1.2)}71%{filter:brightness(1.04)}86%{filter:brightness(1.16)}}
+.pill.lantern .zone{position:relative}
+.pill.lantern .zone:hover{background:rgba(40,20,10,.12)}
+.pill.lantern [data-open=calendar]{order:1;flex:1;justify-content:center}
+.pill.lantern .z-media{order:0;flex:0 0 auto}
+.pill.lantern .z-media .pill-title{display:none}
+.pill.lantern .z-status{order:2}
+.pill.lantern .z-bell{order:3}
+.pill.lantern .fig{color:var(--ink-l);font-size:18px;font-weight:500}
+.pill.lantern .z-status .ms,.pill.lantern .z-bell .ms{color:var(--ink-l);opacity:.78}
+#islandWrap.lantern-on[data-state=pill] #island{box-shadow:inset 0 0 0 1px var(--ember-a),var(--shadow)}
 .zone{height:32px;border:0;background:transparent;border-radius:16px;display:flex;align-items:center;gap:7px;padding:0 10px;cursor:pointer;transition:background .2s}
 .zone:hover{background:var(--raised)}
 .z-media{flex:1;min-width:0}
@@ -444,6 +460,7 @@ pre#json .k{color:#e8c9a8}pre#json .v{color:var(--accent)}pre#json .n{color:#f2b
       <div id="aura" aria-hidden="true"></div>
       <div id="islandWrap" data-state="pill"><div id="island" class="lit">
         <div class="pane pill on" data-pane="pill">
+          <div class="paper" aria-hidden="true"><div class="glow"></div><svg id="ribs" viewBox="0 0 452 40" preserveAspectRatio="none"></svg></div>
           <button class="zone" data-open="calendar" aria-label="展开日历"><span class="fig" id="pillClock">21:47</span></button>
           <button class="zone z-media" data-open="media" aria-label="展开播放器"><span class="art-dot"></span><span class="eq" id="eq"><i></i><i></i><i></i></span><span class="pill-title">Embers After Rain</span></button>
           <button class="zone z-status" data-open="control" aria-label="展开控制中心"><span class="ms">wifi</span><span class="ms">bluetooth</span><span class="ms">battery_5_bar</span></button>
@@ -598,6 +615,7 @@ pre#json .k{color:#e8c9a8}pre#json .v{color:var(--accent)}pre#json .n{color:#f2b
         </div>
         <div class="group">
           <h3>灵动岛与 Dock</h3>
+          <label class="switch" for="lanternOn">灯笼 Design（灵动岛静止时的样子）<input type="checkbox" id="lanternOn" role="switch"></label>
           <label class="switch" for="islandNotch">灵动岛融进边框<input type="checkbox" id="islandNotch" role="switch"></label>
           <div class="ctl"><span class="lbl">辅助小岛</span><div class="seg" role="radiogroup" aria-label="辅助小岛" data-key="aux">
             <button role="radio" data-val="tray">托盘</button><button role="radio" data-val="tools">计时器</button><button role="radio" data-val="sound">音量</button><button role="radio" data-val="mic">麦克风</button><button role="radio" data-val="none">不要</button>
@@ -667,8 +685,8 @@ const DEF={colourSource:'wallpaper',accentHue:30,highlightHue:352,tint:35,surfac
   auraFace:true,auraColours:'wallpaper',frame:true,holo:true,holoLight:50,holoHalo:35,
   glow:35,shape:110,morph:'glide',openTime:115,widgetMaterial:'glass',
   islandNotch:true,aux:'tray',dockNotch:false,dockMag:true,
-  lockMaterial:'glass',lockAccent:'accent',lockWeight:300};
-const KEY='hearth-proto-6';
+  lockMaterial:'glass',lockAccent:'accent',lockWeight:300,lantern:true};
+const KEY='hearth-proto-7';
 let S=Object.assign({},DEF);
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')S=Object.assign({},DEF,saved);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -985,12 +1003,15 @@ function apply(){
   $('#auraRing').classList.toggle('flush',S.islandNotch);$('#aura').classList.toggle('flush',S.islandNotch);
   const pi=$('#patchIsland');pi.style.display=S.islandNotch?'':'none';pi.style.width=(SIZES[cur][0]+28)+'px';
   renderAux();updateMag();
+  const paper=mix([255,241,214],acc,.3),ember=mix(acc,hl,.3),inkL=mix([26,15,10],acc,.18);
+  set('--paper',rgb(paper));set('--ember-a',rgb(ember,.5));set('--ink-l',rgb(inkL));
+  $('.pill').classList.toggle('lantern',S.lantern);iwrap.classList.toggle('lantern-on',S.lantern);drawRibs(inkL);
   const lm=S.lockMaterial;
   set('--lk-bg',lm==='glass'?rgb(widget,.34):lm==='tint'?rgb(mix(base,deep,.3),.8):'transparent');
   set('--lk-blur',lm==='glass'?'24px':'0px');set('--lk-edge',lm==='none'?'none':'var(--edge)');
   set('--lk-w',String(S.lockWeight));set('--lk-c',S.lockAccent==='plain'?'#fff6ee':S.lockAccent==='highlight'?'var(--hl)':'var(--accent)');
   $('#frame').classList.toggle('off',!S.frame);$('#frame').classList.toggle('plain',!S.holo);
-  const auraOn=S.auraFace&&cur==='pill';$('#aura').classList.toggle('off',!auraOn);$('#auraRing').classList.toggle('off',!auraOn);
+  const auraOn=S.auraFace&&!S.lantern&&cur==='pill';$('#aura').classList.toggle('off',!auraOn);$('#auraRing').classList.toggle('off',!auraOn);
   surfaceNoise();queueLeak();placeLights();
   syncControls();renderExport();save();
 }
@@ -998,6 +1019,12 @@ function apply(){
 /* ---------- island ---------- */
 const SIZES={pill:[452,40],media:[420,206],control:[392,330],calendar:[372,330],notes:[420,318]};
 const island=$('#island'),iwrap=$('#islandWrap');let cur='pill';
+function drawRibs(ink){
+  const W2=452,H2=40,end=H2/2,n=Math.max(4,Math.floor((W2-2*end)/Math.max(10,H2*.62))),inset=Math.round(H2*.12);let h='';
+  for(let i=0;i<=n;i++){const a=i/n,cap=i===0||i===n,x=end+a*(W2-2*end),bow=(a*2-1)*H2*.14;
+    h+=`<path d="M${x.toFixed(1)} ${inset} Q${(x+bow).toFixed(1)} ${H2/2} ${x.toFixed(1)} ${H2-inset}" fill="none" stroke="${rgb(ink,cap?.5:.2)}" stroke-width="${cap?2:1.2}" stroke-linecap="round"/>`;}
+  $('#ribs').innerHTML=h;
+}
 function placeLight(el,x,y){el.style.setProperty('--lx',(LP[0]-x)+'px');el.style.setProperty('--ly',(LP[1]-y)+'px');}
 function placeLights(){$$('.widget').forEach(w=>placeLight(w,w.offsetLeft,w.offsetTop));const d=$('#dock');placeLight(d,720-d.offsetWidth/2,d.offsetTop);placeLight(island,720-SIZES[cur][0]/2,iwrap.offsetTop);const ax=$('#aux');placeLight(ax,ax.offsetLeft,ax.offsetTop);}
 function setIsland(name){
@@ -1009,13 +1036,13 @@ function setIsland(name){
   const pi=$('#patchIsland');pi.style.transition=`width ${m.dur}ms ${m.ease}`;pi.style.width=(w+28)+'px';
   $$('#island .pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));cur=name;
   if(grow)auxShow(false);
-  setTimeout(()=>{$('#aura').classList.toggle('off',!(S.auraFace&&cur==='pill'));$('#auraRing').classList.toggle('off',!(S.auraFace&&cur==='pill'));if(cur==='pill')auxShow(true);},grow?0:m.dur*.8);
+  setTimeout(()=>{$('#aura').classList.toggle('off',!(S.auraFace&&!S.lantern&&cur==='pill'));$('#auraRing').classList.toggle('off',!(S.auraFace&&!S.lantern&&cur==='pill'));if(cur==='pill')auxShow(true);},grow?0:m.dur*.8);
   placeLights();
 }
 $$('#island [data-open]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setIsland(b.dataset.open);}));
 island.addEventListener('click',e=>e.stopPropagation());
 let turns=0;
-island.addEventListener('mouseenter',()=>{if(cur!=='pill'||!S.auraFace)return;turns++;['#aura','#auraRing'].forEach(s=>$(s).style.setProperty('--rot',turns*360+'deg'));});
+island.addEventListener('mouseenter',()=>{if(cur!=='pill'||!S.auraFace||S.lantern)return;turns++;['#aura','#auraRing'].forEach(s=>$(s).style.setProperty('--rot',turns*360+'deg'));});
 screenEl.addEventListener('click',()=>{if(cur!=='pill')setIsland('pill');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#lock').classList.contains('show'))unlock();else if(cur!=='pill')setIsland('pill');}});
 
@@ -1168,7 +1195,7 @@ wrapEl.addEventListener('drop',e=>{e.preventDefault();wrapEl.classList.remove('d
 
 /* ---------- studio ---------- */
 const RANGES=['accentHue','highlightHue','tint','glassTint','glow','shape','openTime','leakLight','leakGrain','leakPrism','leakDust','leakWall','holoLight','holoHalo','lockWeight'];
-const SWITCHES={leakOn:'leak',auraFace:'auraFace',frameOn:'frame',holo:'holo',glass:'glass',islandNotch:'islandNotch',dockNotch:'dockNotch',dockMag:'dockMag'};
+const SWITCHES={lanternOn:'lantern',leakOn:'leak',auraFace:'auraFace',frameOn:'frame',holo:'holo',glass:'glass',islandNotch:'islandNotch',dockNotch:'dockNotch',dockMag:'dockMag'};
 const fmt=(k,v)=>k.endsWith('Hue')?v+'°':k==='lockWeight'?String(v):v+'%';
 $('#lockPreview2').addEventListener('click',()=>{lockNow();wrapEl.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});});
 RANGES.forEach(k=>{const el=document.getElementById(k);el.addEventListener('input',()=>{S[k]=+el.value;if(k==='leakDust'||k==='leakWall')initParticles();apply();});});
@@ -1180,12 +1207,12 @@ function syncControls(){
   Object.entries(SWITCHES).forEach(([id,k])=>{$('#'+id).checked=!!S[k];});
   $('#glassTint').disabled=!S.glass;
   $('#hueCtl').classList.toggle('dim',S.colourSource==='wallpaper');['accentHue','highlightHue'].forEach(id=>document.getElementById(id).disabled=S.colourSource==='wallpaper');
-  $('#leakCtl').classList.toggle('dim',!S.leak);$('#auraCtl').classList.toggle('dim',!S.auraFace);$('#frameCtl').classList.toggle('dim',!S.frame);
+  $('#leakCtl').classList.toggle('dim',!S.leak);$('#auraCtl').classList.toggle('dim',!S.auraFace||S.lantern);$('#frameCtl').classList.toggle('dim',!S.frame);
   $('#wallSw').innerHTML=S.colourSource==='wallpaper'?'从壁纸取到 '+wallHues.map(h=>`<i style="background:${rgb(hsl(h,78,64))}"></i>`).join(''):'';
   $$('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(S[g.dataset.key]===b.dataset.val))));
 }
 function themeJson(){
-  const v={'iris.appearance.scheme':'dark','iris.appearance.preset':'soft','iris.appearance.look':'apple'};
+  const v={'iris.appearance.scheme':'dark','iris.appearance.preset':'soft'};if(S.lantern)v['iris.appearance.design']='lantern';v['iris.appearance.look']='apple';
   if(S.colourSource==='wallpaper'){v['iris.appearance.accent']='wallpaper';v['iris.appearance.highlight']='wallpaper';}
   else{v['iris.appearance.accent']='custom';v['iris.appearance.theme.accentHue']=S.accentHue;v['iris.appearance.highlight']='custom';v['iris.appearance.theme.highlightHue']=S.highlightHue;}
   Object.assign(v,{'iris.appearance.theme.badge':'highlight','iris.appearance.theme.surface':S.surface,'iris.appearance.tint':S.tint});
@@ -1206,7 +1233,7 @@ function themeJson(){
     'iris.appearance.figureWeight':'light','iris.controlCenter.accent':'system','iris.controlCenter.sliders':'accent','iris.controlCenter.controls':'round',
     'iris.widgets.design':'iris','iris.widgets.material':S.widgetMaterial,...(S.widgetMaterial==='glass'?{'iris.widgets.blur':45}:{}),'iris.widgets.tint':'wallpaper','iris.widgets.radius':24,'iris.widgets.weight':'light','iris.dock.material':'inherit','iris.dock.notch':S.dockNotch,'iris.dock.magnification':S.dockMag,
     'iris.lock.material':S.lockMaterial,'iris.lock.type.clockWeight':S.lockWeight,'iris.lock.type.clockTracking':-2,'iris.lock.type.accent':S.lockAccent});
-  return{iris:'theme',version:1,id:'hearth',name:'Hearth',author:'polarisxb',description:'Dark iRiS that takes every colour from the wallpaper: a soft film light leak on the panels, an aura of light round the Island, a holographic screen frame and slow, gentle motion.',values:v};
+  return{iris:'theme',version:1,id:'hearth',name:'Hearth',author:'polarisxb',description:'Dark iRiS that takes every colour from the wallpaper: a soft film light leak on the panels, the Island as a paper lantern (the Lantern Design), a holographic screen frame and slow, gentle motion.',values:v};
 }
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function renderExport(){

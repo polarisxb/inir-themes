@@ -21,7 +21,7 @@ A dark iRiS theme for [iNiR](https://github.com/snowarch/iNiR) that takes every 
 
 - **Colour from the wallpaper.** Accent, highlight and the surface tint all come from the wallpaper. Change the wallpaper and the whole desktop follows.
 - **Film light leak.** Light falls in from the top-left corner and glows through the panels as a soft grain gradient, with a little prism split. The wallpaper itself is left alone, so video wallpapers play exactly as they are. Glass is off on purpose: the leak reads best on solid panels, as iRiS's own leak looks have it.
-- **The Island.** Centred at the top and grown out of the screen frame like a notch, with a soft aura of wallpaper colour round it that turns once when you point at it. A tray island sits beside it.
+- **The Island.** Centred at the top and grown out of the screen frame like a notch, drawn by the [Lantern Design](../../designs/lantern/README.md) as a paper lantern: candlelight in the wallpaper's colours, bamboo ribs, the time in ink, a flicker under the pointer. Take the Design off and Hearth's own face shows instead, an aura of wallpaper colour round the Island. A tray island sits beside it.
 - **Holographic frame.** A thin frame with rounded inner corners round the screen, its edge catching rainbow light like the back of a CD.
 - **Widgets.** iRiS widgets on lightly frosted glass, light figures, 24 px corners.
 - **Dock.** Floats at the bottom; icons grow as the pointer passes over them.
@@ -93,6 +93,8 @@ Settings the theme leaves out go back to iRiS's defaults when you apply it.
 
 **The desktop still looks like plain iRiS (default Island, heavily frosted widgets).** The theme probably was not applied. Run `inir iris theme list`: Hearth should say `(active)`. If it does not, run `bash install.sh hearth` again from an up-to-date clone (`git pull` first). Earlier versions of the script could apply the theme before iRiS had read the file, and iRiS only rereads its themes folder when the number of files in it changes, so an update could keep the old values. The script now waits for iRiS each time.
 
-**The Island keeps another look.** A Design from the Hub (**iRiS Settings › Style › Design**) draws its own Island over any theme. Switch the Design back to iRiS, then apply Hearth again.
+**The Island is not a lantern.** Hearth wears the Lantern Design, and iRiS lists Hearth only once Lantern is installed. Check **iRiS Settings › Style › Design**: it should say Lantern. If Lantern is missing there, run `bash install.sh hearth` again (it reinstalls the Design and restarts iNiR if it has to). If the Island goes blank, switch the Design to iRiS and send `inir logs --issues` in an issue.
+
+**I want the aura, not the lantern.** Switch **iRiS Settings › Style › Design** to iRiS. Hearth's own face, the aura, comes back. Applying Hearth again puts the lantern back on.
 
 **A video wallpaper looks wrong or stutters.** Keep `iris.appearance.leak.wallpaper` at 0 (Hearth's default). Colours for a video come from a still frame of it, so they follow the video's overall look rather than each moment.

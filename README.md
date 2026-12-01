@@ -12,9 +12,17 @@ Themes for [iNiR](https://github.com/snowarch/iNiR), the desktop shell for the [
 
 | Theme | For | What it looks like |
 |---|---|---|
-| [**Hearth**](iris-themes/hearth/README.md) | iRiS | Dark, every colour taken from the wallpaper. A soft film light leak on the panels, an aura round the Island, a holographic screen frame, lightly frosted glass widgets and slow, gentle motion. Made for anime wallpapers, still or video. |
+| [**Hearth**](iris-themes/hearth/README.md) | iRiS | Dark, every colour taken from the wallpaper. A soft film light leak on the panels, the Island as a paper lantern (the Lantern Design), a holographic screen frame, lightly frosted glass widgets and slow, gentle motion. Made for anime wallpapers, still or video. |
 
-More are on the way. Each one lives in its own folder under `iris-themes/` (and later `themes/` for Material and Waffle colour themes).
+## Designs
+
+A Design is one step deeper than a theme: it brings its own QML and can draw parts of iRiS a theme cannot reach, such as the Island itself.
+
+| Design | What it draws |
+|---|---|
+| [**Lantern**](designs/lantern/README.md) | The Island at rest as a paper lantern lying on its side: candlelight in the wallpaper's colours, bamboo ribs, the time in ink. Hearth wears it. |
+
+More are on the way. Themes live under `iris-themes/` (and later `themes/` for Material and Waffle colour themes), Designs under `designs/`.
 
 ## Install
 
@@ -23,8 +31,9 @@ You need niri and iNiR already installed, with the theme's family active (for He
 ```bash
 git clone https://github.com/polarisxb/inir-themes.git
 cd inir-themes
-bash install.sh          # lists the themes
-bash install.sh hearth   # installs and applies Hearth
+bash install.sh          # lists what is here
+bash install.sh hearth   # installs and applies Hearth, with the Lantern Design it wears
+bash install.sh lantern  # installs only the Lantern Design
 ```
 
 The script copies the theme into `~/.config/inir/iris/themes/` and applies it with the `inir` command. Without `inir` on your `PATH` it still copies the file; pick the theme in **iRiS Settings › Style › Themes**.
@@ -58,7 +67,9 @@ The prototype is an approximation drawn in HTML. iNiR computes the colours and d
 
 ```
 inir-themes/
-├── install.sh              # bash install.sh <theme>
+├── install.sh              # bash install.sh <name>
+├── designs/
+│   └── lantern/            # an iRiS Design: plugin.json, design.json, island/Face.qml, parts/
 ├── iris-themes/
 │   └── hearth/
 │       ├── theme.json      # the theme iNiR reads

@@ -12,9 +12,17 @@
 
 | 主题 | 适用 | 样子 |
 |---|---|---|
-| [**Hearth（炉火）**](iris-themes/hearth/README.zh-CN.md) | iRiS | 深色，颜色全部取自壁纸。面板上的柔和胶片漏光、灵动岛光环、全息屏幕边框、轻磨砂玻璃小组件、慢而柔和的动效。为二次元壁纸设计，静态图和视频都适用。 |
+| [**Hearth（炉火）**](iris-themes/hearth/README.zh-CN.md) | iRiS | 深色，颜色全部取自壁纸。面板上的柔和胶片漏光、纸灯笼样式的灵动岛（Lantern Design）、全息屏幕边框、轻磨砂玻璃小组件、慢而柔和的动效。为二次元壁纸设计，静态图和视频都适用。 |
 
-后面还会加更多主题，每个放在 `iris-themes/` 下自己的文件夹里（以后给 Material 和 Waffle 的颜色主题会放在 `themes/` 下）。
+## Design 列表
+
+Design 比主题更深一层：它带着自己的 QML 代码，能画出主题碰不到的部分，比如灵动岛本身。
+
+| Design | 画什么 |
+|---|---|
+| [**Lantern（灯笼）**](designs/lantern/README.zh-CN.md) | 把静止时的灵动岛画成一盏横放的纸灯笼：壁纸颜色的烛光、竹篾、墨色的时间。Hearth 会自动穿上它。 |
+
+后面还会加更多。主题放在 `iris-themes/` 下（以后给 Material 和 Waffle 的颜色主题放在 `themes/` 下），Design 放在 `designs/` 下。
 
 ## 安装
 
@@ -23,8 +31,9 @@
 ```bash
 git clone https://github.com/polarisxb/inir-themes.git
 cd inir-themes
-bash install.sh          # 列出所有主题
-bash install.sh hearth   # 安装并应用 Hearth
+bash install.sh          # 列出仓库里所有可装的东西
+bash install.sh hearth   # 安装并应用 Hearth（会顺带装上并穿上 Lantern）
+bash install.sh lantern  # 只装 Lantern 这个 Design
 ```
 
 脚本会把主题复制到 `~/.config/inir/iris/themes/`，再用 `inir` 命令应用。如果 `PATH` 里没有 `inir`，文件照样会复制过去，到 **iRiS Settings › Style › Themes** 里手动选择即可。
@@ -58,7 +67,9 @@ rm ~/.config/inir/iris/themes/hearth.json
 
 ```
 inir-themes/
-├── install.sh              # bash install.sh <主题名>
+├── install.sh              # bash install.sh <名字>
+├── designs/
+│   └── lantern/            # iRiS Design：plugin.json、design.json、island/Face.qml、parts/
 ├── iris-themes/
 │   └── hearth/
 │       ├── theme.json      # iNiR 读取的主题文件
